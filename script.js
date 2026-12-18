@@ -214,7 +214,12 @@ const words = ["race-car firmware", "computer vision", "PCBs", "mission software
 // ---------- links ----------
 [["#lnkSpotify", "spotify"], ["#lnkApple", "apple"], ["#lnkYoutube", "youtube"], ["#lnkSoundcloud", "soundcloud"]].forEach(([s, k]) => LINKS[k] ? $(s).href = LINKS[k] : $(s).remove());
 if (LINKS.email) $("#lnkEmail").href = "mailto:" + LINKS.email; else $("#lnkEmail").remove();
-if (LINKS.spotifyArtistId) $("#spotifyEmbed").outerHTML = `<iframe style="border-radius:12px;border:0" src="https://open.spotify.com/embed/artist/${LINKS.spotifyArtistId}?theme=0" width="100%" height="352" loading="lazy" allow="encrypted-media"></iframe>`;
+$("#mcard").href = LINKS.spotify;
+
+// ---------- headshot slideshow: add more photos to this list ----------
+const HEADSHOTS = ["assets/headshot-pro.jpg", "assets/headshot.jpg", "assets/headshot-sketch.jpg", "assets/headshot-garage.jpg"];
+$("#headshot").innerHTML = HEADSHOTS.map((src, i) => `<img src="${src}" alt="Aarnav" class="${i ? "" : "on"}">`).join("");
+if (HEADSHOTS.length > 1 && !reduce) { let h = 0; setInterval(() => { const ims = $$("#headshot img"); ims[h].classList.remove("on"); h = (h + 1) % ims.length; ims[h].classList.add("on"); }, 3000); }
 
 // ---------- command palette ----------
 const cmds = [...sections.map(([id, l]) => [`Go to ${l}`, () => document.getElementById(id).scrollIntoView({ behavior: "smooth" })]),
