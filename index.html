@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aarnav Kannan</title>
+<meta name="description" content="Aarnav Kannan: engineer building embedded systems, computer vision tools and music.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="topbar">
+  <a href="#top" class="logo">AK<span>.</span></a>
+  <nav>
+    <a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#music">Music</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="actions">
+    <button id="cmdBtn" class="kbd" title="Command palette">⌘K</button>
+      </div>
+</header>
+
+<aside class="sidenav" aria-hidden="true"></aside>
+
+<main id="top">
+<section class="hero">
+  <canvas id="traces"></canvas>
+  <div class="hero-inner">
+    <p class="mono eyebrow">// hello, world</p>
+    <h1>Aarnav <span class="grad">Kannan</span></h1>
+    <p class="edu-line">CSE + Data Science at Arizona State University · incoming SWE intern at Garmin · student researcher at The Luminosity Lab.</p>
+    <p class="lede">I build things that sense, move and see: <span id="typer" class="mono"></span><span class="caret">▍</span></p>
+    <div class="cta">
+      <a href="#work" class="btn primary">See my work ↓</a>
+      <a href="#contact" class="btn">Get in touch</a>
+    </div>
+    <div class="stats">
+      <div><b data-count="5">0</b><span>projects shipped</span></div>
+      <div><b>∞</b><span>things in progress</span></div>
+      <div><b>Garmin</b><span>incoming SWE intern</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint mono">scroll</div>
+</section>
+
+<section id="about" class="wrap reveal">
+  <h2 class="sec"><span class="mono">01</span> About</h2>
+  <div class="about-grid">
+    <div class="headshot"><img src="assets/headshot.jpg" alt="Aarnav lying in the grass"></div>
+    <div>
+      <p class="big" data-linkedin="about">CSE + Data Science student at ASU, incoming SWE intern at Garmin, and student researcher at The Luminosity Lab. I work across software, embedded firmware, PCB design and computer vision, from race-car control units to robots tracked on a field.</p>
+      <p>Outside of the lab I make music. Scroll down for both.</p>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="wrap">
+  <h2 class="sec reveal"><span class="mono">02</span> Experience</h2>
+  <ol class="timeline" data-linkedin="experience">
+    <li class="reveal"><time>Summer 2027 · incoming</time><h3>Software Engineering Intern, Garmin</h3><p>Joining the Chandler office.</p></li>
+    <li class="reveal"><time>Aug 2026 – Present</time><h3>Student Researcher, The Luminosity Lab</h3><p>Orbital mission creation software for a mission visualization platform, and a real-time processing pipeline that turns high-speed video into structured statistics.</p></li>
+    <li class="reveal"><time>Aug 2025 – Present</time><h3>Vice Lead, Electrical Systems · Sun Devil Motorsports Formula Electric</h3><p>Wiring harness and sensor selection, tractive-system indicator PCBs and RTOS code, ready-to-move indicator boards, and leading the vehicle control unit project.</p></li>
+    <li class="reveal"><time>Jan 2022 – Jun 2025</time><h3>VP Programming &amp; Lead Scout · FIRST Robotics, LAUNCH (FRC 6352)</h3><p>Robot software to cut human involvement in control, scouting systems for match strategy, and coaching 4 FTC teams. Team won 2 Regional Impact Awards.</p></li>
+  </ol>
+</section>
+
+<section id="do" class="pin">
+  <div class="pin-sticky">
+    <div class="pin-head"><h2 class="sec"><span class="mono">03</span> What I do</h2><span class="mono counter"><b id="doN">01</b> / 03</span></div>
+    <div class="pin-panels">
+      <div class="panel on"><h3 class="huge">Hardware</h3><p>PCBs, wiring harnesses and RTOS firmware for an electric race car and a solar crop dryer.</p></div>
+      <div class="panel"><h3 class="huge">Software</h3><p>Mission-planning tools, dashboards and the systems that tie them together.</p></div>
+      <div class="panel"><h3 class="huge">Vision</h3><p>Turning raw video into tracks, kinematics and statistics people can act on.</p></div>
+    </div>
+    <div class="pin-bar"><i id="doBar"></i></div>
+  </div>
+</section>
+<div class="marquee" aria-hidden="true"><div class="mq-track" id="mq"></div></div>
+<section id="work">
+  <div class="wrap">
+    <h2 class="sec reveal"><span class="mono">04</span> Work</h2>
+    <p class="reveal muted">Click a project for the full story and the skills behind it.</p>
+    <div class="filters reveal">
+      <button class="chip on" data-f="all">All</button>
+      <button class="chip" data-f="hardware">Hardware</button>
+      <button class="chip" data-f="software">Software</button>
+      <button class="chip" data-f="ml">ML / Vision</button>
+    </div>
+    <div id="projects" class="grid"></div>
+  </div>
+</section>
+
+<section id="skills" class="wrap">
+  <h2 class="sec reveal"><span class="mono">05</span> Skills</h2>
+  <p class="muted reveal">Tap a skill to see which projects use it.</p>
+  <div id="skillCloud" class="reveal"></div>
+  <div id="skillHits" class="mono muted"></div>
+</section>
+
+<section id="music" class="wrap">
+  <h2 class="sec reveal"><span class="mono">06</span> Music</h2>
+  <div class="music-grid reveal">
+    <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div>
+      <p class="big">I also write and release music as <b>aarnav</b>. Listen anywhere:</p>
+      <div class="stream">
+        <a class="btn" id="lnkSpotify" href="#" target="_blank" rel="noopener">Spotify</a>
+        <a class="btn" id="lnkApple" href="#" target="_blank" rel="noopener">Apple Music</a>
+        <a class="btn" id="lnkYoutube" href="#" target="_blank" rel="noopener">YouTube</a>
+        <a class="btn" id="lnkSoundcloud" href="#" target="_blank" rel="noopener">SoundCloud</a>
+      </div>
+            <div id="spotifyEmbed" class="embed-ph mono">Spotify player goes here once I have the artist link.</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="wrap reveal">
+  <h2 class="sec"><span class="mono">07</span> Contact</h2>
+  <p class="big">Want to build something, or just talk shop?</p>
+  <div class="stream">
+    <a class="btn primary" href="https://www.linkedin.com/in/aarnav-kannan/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/AarnavKannan" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" id="lnkEmail" href="#">Email</a>
+  </div>
+</section>
+</main>
+
+<footer class="mono muted">© <span id="yr"></span> Aarnav Kannan · press ⌘K</footer>
+
+<div id="modal" hidden><div class="m-box"><button class="m-x" aria-label="Close">✕</button><div id="mBody"></div></div></div>
+<div id="palette" hidden>
+  <div class="pal-box">
+    <input id="palIn" placeholder="Jump to… (try 'rust', 'music', 'theme')" autocomplete="off">
+    <ul id="palList"></ul>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
